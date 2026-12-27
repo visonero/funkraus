@@ -23,7 +23,7 @@ const inputStyle: React.CSSProperties = {
 
 const labelStyle: React.CSSProperties = { fontSize: 13, fontWeight: 600, color: "var(--text-dim)" };
 
-export default function AuthForm({ initialMode = "signin", callbackError = false }: { initialMode?: Mode; callbackError?: boolean }) {
+export default function AuthForm({ initialMode = "signin", callbackError = false, emailConfirmed = false }: { initialMode?: Mode; callbackError?: boolean; emailConfirmed?: boolean }) {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>(initialMode);
   const [fullName, setFullName] = useState("");
@@ -33,9 +33,11 @@ export default function AuthForm({ initialMode = "signin", callbackError = false
   const [loading, setLoading] = useState(false);
   const [forgot, setForgot] = useState(false);
   const [error, setError] = useState<string | null>(
-    callbackError ? "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an." : null,
+    callbackError ? "Der Link ist ungültig oder abgelaufen. Öffne ihn in dem Browser, in dem du ihn angefordert hast, oder fordere einen neuen an." : null,
   );
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(
+    emailConfirmed ? "Deine E-Mail-Adresse ist bestätigt. Melde dich jetzt mit deinem Passwort an." : null,
+  );
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

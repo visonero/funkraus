@@ -3,7 +3,7 @@ import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import Footer from "@/components/Footer";
 import FaqAccordion from "@/components/FaqAccordion";
-import { ORIGINAL_PRICE, PRICE } from "@/lib/pricing";
+import { PRICE } from "@/lib/pricing";
 
 const SIGNUP_HREF = "/login?mode=signup";
 const DESCRIPTION = `Was der funkraus-Kurs kostet: kostenlos starten mit den ersten 2 Modulen, danach €${PRICE} einmalig für BZF I & II komplett. Kein Abo, 12 Monate Zugriff.`;
@@ -87,8 +87,7 @@ export default function PreisPage() {
               🔥 Zeitlich begrenztes Angebot
             </span>
             <span className="label" style={{ color: "var(--text-faint)" }}>Vollzugang · BZF I &amp; II komplett</span>
-            <div style={{ marginTop: 8, fontSize: 16, color: "var(--text-faint)", textDecoration: "line-through" }}>€{ORIGINAL_PRICE}</div>
-            <div style={{ marginTop: 2, display: "flex", alignItems: "baseline", justifyContent: "center", gap: 5 }}>
+            <div style={{ marginTop: 10, display: "flex", alignItems: "baseline", justifyContent: "center", gap: 5 }}>
               <span className="grad" style={{ fontSize: 20, fontWeight: 800 }}>€</span>
               <span className="grad" style={{ fontFamily: "var(--font-display)", fontSize: 52, fontWeight: 800 }}>{PRICE}</span>
             </div>

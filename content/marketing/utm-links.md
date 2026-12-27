@@ -47,12 +47,12 @@ Für jedes weitere Video/Short einfach `videoXX_thema` bzw. `shortXX_thema` fort
 
 ## TikTok & Instagram
 
-Beide zeigen bewusst direkt auf die Registrierung, weil die CTA-Folie am Ende jeder Slideshow schon "Jetzt kostenlos starten" sagt — ein Klick weniger als ein Umweg über die Startseite:
+Beide zeigen auf `/start`, eine Seite nur für diese Besucher: erst kurz den KI-Tower sehen, dann kostenlos registrieren. Wer direkt aus dem Video kommt, kennt das Produkt noch nicht.
 
 | Was | Link |
 |---|---|
-| TikTok Bio-Link | `https://www.funkraus.de/login?mode=signup&utm_source=tiktok&utm_medium=social&utm_campaign=bio_link` |
-| Instagram Bio-Link | `https://www.funkraus.de/login?mode=signup&utm_source=instagram&utm_medium=social&utm_campaign=bio_link` |
+| TikTok Bio-Link | `https://www.funkraus.de/start?utm_source=tiktok&utm_medium=social&utm_campaign=bio_link` |
+| Instagram Bio-Link | `https://www.funkraus.de/start?utm_source=instagram&utm_medium=social&utm_campaign=bio_link` |
 
 ## Foren (aus `community-outreach.md`)
 

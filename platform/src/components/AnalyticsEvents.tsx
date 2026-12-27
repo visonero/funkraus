@@ -6,6 +6,7 @@ import { track } from "@/lib/analytics";
 // Site-wide events that need no changes in the pages themselves:
 //  cta_signup_click     every link to the registration ("location" = id of the page section it sits in)
 //  sales_video_play     first play of the landing page video, sales_video_complete when it ends
+//  tower_demo_play      first play of the Tower clip on /start
 export default function AnalyticsEvents() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -17,8 +18,13 @@ export default function AnalyticsEvents() {
     };
 
     let played = false;
+    let demoPlayed = false;
     const onPlay = (e: Event) => {
       const video = e.target as HTMLVideoElement;
+      if (!demoPlayed && video?.currentSrc?.includes("tower-demo")) {
+        demoPlayed = true;
+        track("tower_demo_play");
+      }
       if (played || !video?.currentSrc?.includes("sales-video")) return;
       played = true;
       track("sales_video_play");
