@@ -10,13 +10,21 @@ import { getPublishedPost, getPublishedPosts } from "@/lib/blog/posts";
 
 const SITE_URL = "https://www.funkraus.de";
 
+// Posts are prerendered and cached; saving in the admin editor revalidates them right away.
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return (await getPublishedPosts()).map((p) => ({ slug: p.slug }));
+}
+
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPublishedPost(slug);
   if (!post) return { title: "Artikel nicht gefunden — funkraus", robots: { index: false } };
   const description = post.excerpt ?? undefined;
   return {
-    title: `${post.title} — funkraus`,
+    // The brand suffix is dropped when it would only get cut off in the search result.
+    title: post.title.length > 55 ? post.title : `${post.title} — funkraus`,
     description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -41,7 +49,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
   const all = await getPublishedPosts();
 
-  const others = all.filter((p) => p.id !== post.id);
+  // Start after the current post (wrapping around), so the links spread across all articles, not just the newest.
+  const index = all.findIndex((p) => p.id === post.id);
+  const others = [...all.slice(index + 1), ...all.slice(0, Math.max(index, 0))].filter((p) => p.id !== post.id);
   const related = [...others.filter((p) => post.topic && p.topic === post.topic), ...others.filter((p) => !post.topic || p.topic !== post.topic)].slice(0, 3);
 
   const jsonLd = {

@@ -6,7 +6,8 @@ import BlogCard from "@/components/blog/BlogCard";
 import { BlogCta } from "@/components/blog/BlogPresets";
 import { getPublishedPosts } from "@/lib/blog/posts";
 
-const PAGE_SIZE = 9;
+// Page 2 and later are noindex, so keep every article on /blog itself for as long as that stays reasonable.
+const PAGE_SIZE = 30;
 
 const DESCRIPTION = "Tipps, Erklärungen und Prüfungswissen rund um das Sprechfunkzeugnis BZF I & II: verständlich aufbereitet vom funkraus-Team.";
 
